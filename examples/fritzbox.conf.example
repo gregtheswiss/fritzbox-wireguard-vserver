@@ -1,0 +1,17 @@
+# FRITZ!Box WireGuard import example
+#
+# IMPORTANT:
+# - Use the FRITZ!Box's EXISTING PrivateKey if WireGuard is already configured.
+# - Never commit a real PrivateKey.
+# - FRITZ!OS will add 0.0.0.0/0 (and possibly ::/0) when
+#   "Gesamten IPv4-Netzwerkverkehr über die VPN-Verbindung senden" is selected.
+
+[Interface]
+PrivateKey = EXISTING_FRITZBOX_PRIVATE_KEY_HERE
+Address = 10.77.77.2/32
+
+[Peer]
+PublicKey = SERVER_PUBLIC_KEY_HERE
+Endpoint = YOUR_SERVER_PUBLIC_IP:51820
+AllowedIPs = 10.77.77.1/32
+PersistentKeepalive = 25

@@ -1,0 +1,27 @@
+# /etc/wireguard/wg0.conf
+#
+# Example only. Replace all placeholders before use.
+# Never commit real private keys.
+
+[Interface]
+Address = 10.77.77.1/24
+ListenPort = 51820
+PrivateKey = SERVER_PRIVATE_KEY_HERE
+
+# Docker-aware forwarding
+PostUp = iptables -I DOCKER-USER 1 -i wg0 -o ens3 -j ACCEPT
+PostUp = iptables -I DOCKER-USER 2 -i ens3 -o wg0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+
+# NAT for FRITZ!Box LAN and WireGuard source network
+PostUp = iptables -t nat -A POSTROUTING -s 192.168.188.0/24 -o ens3 -j MASQUERADE
+PostUp = iptables -t nat -A POSTROUTING -s 10.77.77.0/24 -o ens3 -j MASQUERADE
+
+PostDown = iptables -D DOCKER-USER -i wg0 -o ens3 -j ACCEPT
+PostDown = iptables -D DOCKER-USER -i ens3 -o wg0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+
+PostDown = iptables -t nat -D POSTROUTING -s 192.168.188.0/24 -o ens3 -j MASQUERADE
+PostDown = iptables -t nat -D POSTROUTING -s 10.77.77.0/24 -o ens3 -j MASQUERADE
+
+[Peer]
+PublicKey = FRITZBOX_PUBLIC_KEY_HERE
+AllowedIPs = 10.77.77.2/32, 192.168.188.0/24

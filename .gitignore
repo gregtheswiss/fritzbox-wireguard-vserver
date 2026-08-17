@@ -1,0 +1,27 @@
+# WireGuard / secrets
+*.key
+*.conf.private
+*.secret
+secrets/
+
+# Private or generated WireGuard configs
+wg0.conf
+fritzbox.conf
+fritzbox-*.conf
+
+# SSH keys
+id_rsa
+id_ed25519
+*.pem
+*.ppk
+
+# Logs / captures
+*.log
+*.pcap
+*.pcapng
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
